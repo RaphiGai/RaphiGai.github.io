@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Raphael Gaisberger — Dairy leadership</title>
 <meta name="description" content="Raphael Gaisberger — the dairy value chain from the farm to the figures. Application for the Arla Futures F15 Graduate Programme 2027.">
+<!-- Vorschaukarte: erscheint, wenn der Link in Teams, Outlook oder LinkedIn
+     weitergeschickt wird. Das Bild braucht eine vollstaendige Adresse. -->
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Raphael Gaisberger — F15 Graduate Programme 2027 Candidate">
+<meta property="og:description" content="From the farm to the figures, and now everything in between. My digital profile for the Arla F15 Graduate Programme.">
+<meta property="og:url" content="https://raphigai.github.io/f15/">
+<meta property="og:image" content="https://raphigai.github.io/f15/assets/og-f15.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <!-- Erreichbar, aber nicht auffindbar: Wer den Link bekommt, sieht die Seite;
      eine Namenssuche findet sie nicht. Das meta-robots-Tag ist das wirksame
      Mittel dafuer, nicht die robots.txt. -->
@@ -12,9 +22,9 @@
 <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <!-- Tab-Bild: Monogramm RG. 32 px deckt den Tab auch auf Bildschirmen mit
      doppelter Punktdichte ab, 180 px den Startbildschirm auf dem Telefon. -->
-<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
-<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/vendor/jsvectormap.min.css">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/vendor/jsvectormap.min.css">
 <style>
 /* ============================================================
    TOKENS
@@ -511,6 +521,34 @@ footer a{color:#CFE2F2}
   footer{background:#fff;color:#111} footer h2{color:#111}
 }
 @media (prefers-reduced-motion:reduce){ *{animation:none!important; transition:none!important} }
+
+/* ---------- Dreiklang ----------
+   Drei Felder als Ecken. Die Zahlen auf den Kanten verweisen auf die Liste
+   daneben; im Bild selbst steht nur, was auch auf dem Telefon lesbar bleibt. */
+.tri{display:grid; gap:1.8rem; margin:2rem 0 0; align-items:center}
+@media (min-width:860px){ .tri{grid-template-columns:minmax(300px,42%) 1fr; gap:2.6rem} }
+.tri-fig{width:100%; max-width:460px; height:auto; display:block; margin-inline:auto}
+.tri-fig .edge{fill:none; stroke:var(--accent-soft); stroke-width:2.5; stroke-linejoin:round}
+.tri-fig .spoke{stroke:var(--accent-soft); stroke-width:1.5; stroke-dasharray:3 6}
+.tri-fig .node{fill:var(--surface); stroke:var(--accent); stroke-width:2.5}
+.tri-fig .core{fill:var(--surface); stroke:var(--butter); stroke-width:3}
+.tri-fig text{font-family:var(--sans); fill:var(--primary)}
+.tri-fig .corner{font-weight:700; font-size:19px}
+.tri-fig .core-t{font-family:var(--serif); font-weight:600; font-size:19px}
+.tri-fig .badge{fill:var(--butter)}
+.tri-fig .badge-t{fill:#10263A; font-weight:800; font-size:14px}
+.tri-text h3{font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent);
+  font-family:var(--sans); font-weight:800; margin:0 0 .55rem}
+.tri-text h3+ul{margin-bottom:1.3rem}
+.tri-text ul{list-style:none; margin:0; padding:0; display:grid; gap:.55rem}
+.tri-text li{display:grid; grid-template-columns:1.7rem 1fr; gap:.6rem; color:var(--ink-2); font-size:.95rem}
+.tri-text li b{color:var(--ink); font-weight:650}
+.tri-text .n{width:1.5rem; height:1.5rem; border-radius:50%; background:var(--butter); color:#10263A;
+  font-weight:800; font-size:.8rem; display:grid; place-items:center; margin-top:.12rem}
+.tri-text .dot{width:.7rem; height:.7rem; border-radius:50%; border:2.5px solid var(--accent);
+  margin:.42rem 0 0 .35rem}
+.tri-text .all{margin:1.1rem 0 0; padding:.85rem 1rem; border-left:3px solid var(--butter);
+  background:var(--surface); border-radius:0 var(--radius) var(--radius) 0; color:var(--ink-2); font-size:.95rem}
 </style>
 </head>
 <body>
@@ -521,12 +559,13 @@ footer a{color:#CFE2F2}
     <a class="tb-name" href="#top">Raphael Gaisberger</a>
     <ul class="tb-links">
       <li><a href="#why">Why Arla</a></li>
+      <li><a href="#people">Leadership</a></li>
+      <li><a href="#trinity">Trinity</a></li>
       <li><a href="#wheel">Milk wheel</a></li>
       <li><a href="#chain">Dairy chain</a></li>
       <li><a href="#timeline">Timeline</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#skills">How I work</a></li>
-      <li><a href="#people">People</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#map-section">Where</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -541,26 +580,26 @@ footer a{color:#CFE2F2}
       <h1>Raphael Gaisberger</h1>
       <p class="tagline">Taking the lead across the dairy business</p>
       <p class="profile-text">
-        <strong>Dairy is where my ambition sits, and I have been taking responsibility for
-        it since long before it had a title: on a farm, when illness stopped a family and
-        somebody had to step in.</strong> At Arla I carry parts of the post-merger
-        integration; in consulting I own a costing platform that dairy companies steer
-        their business on, grown out of my own thesis. Growing up on a dairy farm, I know
-        what it means when a decision taken a long way away ends up as the farmer owner's
-        milk price. I am competitive about results and about the people who deliver them,
-        globally mobile, and curious about every part of this business I have not seen
-        yet. That is why I want three rotations rather than one role, and a long career
-        with Arla contributing to Feed Life, by leveraging the experience I will gain as
-        part of the F15 Graduate Programme.
+        <strong>Dairy is where my passion sits: I want to take the lead, sense what the
+        business and its farmer owners need, and create a sustainable impact.</strong> I know
+        dairy from hands-on farming, from dairy finance and from dairy IT systems. At Arla I
+        experience a unique culture with deep values I can fully relate to. And my current
+        role in the merger shows me a clear path into a convincing future, for Arla and for
+        myself. Standing in for farming families in emergencies
+        taught me early what responsibility means. Now I want to learn how to run and shape a
+        dairy business, find out in the three rotations where to best use my skills,
+        and become a leader people trust and want to work with. That is why I
+        am eager to grow with Arla over the long term and contribute to Feed Life, by
+        leveraging the experience I will gain as part of the F15 Graduate Programme.
       </p>
       <ul class="chips">
         <li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Available from September 2027</li>
-        <li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 017 7c0 5-7 13-7 13S5 14 5 9a7 7 0 017-7z"/><circle cx="12" cy="9" r="2.5"/></svg>Relocating to Aarhus</li>
+        <li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 017 7c0 5-7 13-7 13S5 14 5 9a7 7 0 017-7z"/><circle cx="12" cy="9" r="2.5"/></svg>Living in Aarhus from January 2027</li>
         <li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 010 18a15 15 0 010-18"/></svg>Globally mobile</li>
       </ul>
     </div>
     <div class="portrait-frame">
-      <img class="portrait" src="../assets/img/portrait.jpg" alt="Raphael Gaisberger"
+      <img class="portrait" src="assets/img/portrait.jpg" alt="Raphael Gaisberger"
            width="290" height="290">
     </div>
   </div>
@@ -577,7 +616,7 @@ footer a{color:#CFE2F2}
 
       <div class="why-block">
         <div class="why-art ph-scrim">
-          <img class="ph" src="../assets/img/why-industry.jpg" alt="Dairy cows on pasture in evening light"
+          <img class="ph" src="assets/img/why-industry.jpg" alt="Dairy cows on pasture in evening light"
                width="900" height="500" loading="lazy" decoding="async">
         </div>
         <div class="why-body">
@@ -592,62 +631,213 @@ footer a{color:#CFE2F2}
 
       <div class="why-block">
         <div class="why-art ph-scrim">
-          <img class="ph" src="../assets/img/why-people.jpg" alt="Four people standing arm in arm, looking out over a valley"
+          <img class="ph" src="assets/img/why-people.jpg" alt="Four people standing arm in arm, looking out over a valley"
                width="900" height="500" loading="lazy" decoding="async">
         </div>
         <div class="why-body">
           <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="10" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15.5 20c0-2.5 1.5-4.5 4-4.5"/></svg>
-            A project only lands if people want it to</h3>
+            A company that brings people together</h3>
           <p>Arla is a cooperative that takes its democratic structure seriously and uses it to
              connect people, that aims to lead rather than follow, and that lives sustainability
              rather than reporting it. A conversation with the chair of the board showed me what
-             those values mean for the owners. And the &ldquo;little&rdquo; things, like Friday
+             those values mean for the owners, and what it is like to be part of Arla as a farmer.
+             And the &ldquo;little&rdquo; things, like Friday
              breakfast with the team, showed me how much people want to be there.</p>
         </div>
       </div>
 
       <div class="why-block">
         <div class="why-art ph-scrim">
-          <img class="ph" src="../assets/img/why-performance.jpg" alt="A dashboard with bar and donut charts on a laptop screen"
+          <img class="ph" src="assets/img/why-performance.jpg" alt="A dashboard with bar and donut charts on a laptop screen"
                width="900" height="500" loading="lazy" decoding="async">
         </div>
         <div class="why-body">
           <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 10l7-7 7 7"/></svg>
-            Responsibility from day one, and more of it each rotation</h3>
-          <p>Arla assigns the first of the three eight-month projects and lets you shape the
-             next two. That is the right order: earn the judgement first, then use it. I would
-             rather be put where the business needs someone, and be told where I can improve,
-             than be kept safe for two years.</p>
+            From the farm to the figures, and now everything in between</h3>
+          <p>So far I know dairy from two ends: the farm, and finance. Finance will stay my
+             foundation. What I have only seen through its numbers is everything in between:
+             how a brand is built, how a customer is won, how a site is run and how people are
+             developed. I believe that
+             good leadership in a cooperative starts with knowing the business beyond your own
+             function, and three rotations on projects that
+             matter to the business are the most direct way I know to learn it.</p>
         </div>
       </div>
 
       <div class="why-block">
         <div class="why-art ph-scrim">
-          <img class="ph" src="../assets/img/why-strategy.jpg" alt="Chess pieces set up at the start of a game"
+          <img class="ph" src="assets/img/why-strategy.jpg" alt="Chess pieces set up at the start of a game"
                width="900" height="500" loading="lazy" decoding="async">
         </div>
         <div class="why-body">
           <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h10l3 4h5M3 7v10h4M12 17h5"/><circle cx="8" cy="17" r="2"/><circle cx="19" cy="17" r="2"/></svg>
-            Three rotations of eight months, and the ones I would grow into</h3>
+            Three rotations, and a self-assessment</h3>
           <ul class="rot">
-            <li><span class="n">1</span><span><b>Supply Chain</b> &mdash; where I can contribute
-                from the first day: my thesis is net working capital on dairy stocks, and before
-                that I made cheese from raw milk and ran a herd.</span></li>
-            <li><span class="n">2</span><span><b>Strategy &amp; Business Development</b> &mdash;
-                closest to what I do now, where strategic thinking has to survive a business case:
-                investment decisions and a cost and benefit governance framework are the daily
-                work.</span></li>
-            <li><span class="n">3</span><span><b>Marketing, Sales and Sustainability</b>
-                &mdash; where I have least to show and most to learn, which is exactly why I want
-                three functions over two years rather than one role.</span></li>
+            <li><span class="n">1</span><span><b>Supply Chain</b> &mdash; closest to what I
+                know: my master's thesis is on net working capital in dairy stocks, and I know
+                production from the inside.</span></li>
+            <li><span class="n">2</span><span><b>Strategy, Business Development and
+                Sustainability</b> &mdash; build on the investment cases I worked on at Arla,
+                on a diploma thesis about reducing ammonia emissions and on my work with Life
+                Cycle Assessment methods.</span></li>
+            <li><span class="n">3</span><span><b>Marketing and Sales</b> &mdash; the areas I
+                know least, and the ones I am most curious about.</span></li>
           </ul>
-          <p>The first project is Arla's to assign, and that suits me. It starts with eight
-             months in Aarhus, and I will move there. One or two rotations abroad after that are
-             not a condition I accept but a reason I am applying: seven countries studied and
-             worked in, many more visited, and wherever Arla sends me, I will go.</p>
+          <p>Arla assigns the first project, and I will gladly start wherever I am needed. The
+             first rotation is in Aarhus, where I live from January 2027. Going abroad for one or
+             two rotations is part of what attracts me: I have studied and worked in seven
+             countries and visited many more.</p>
         </div>
       </div>
 
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORKING WITH PEOPLE ============ -->
+<section id="people">
+  <div class="wrap">
+    <p class="eyebrow">Leadership</p>
+    <h2>Responsibility, and how I work with people</h2>
+    <p class="lede">Most of what I do only works if other people want it to. This is the half
+       of the job that does not show up in a tool list.</p>
+
+    <article class="feature lead">
+      <div class="feature-art ph-scrim">
+        <img class="ph" src="assets/img/resp.jpg" alt="Dairy cows close up in evening light"
+             width="760" height="760" loading="lazy" decoding="async">
+      </div>
+      <div class="feature-body">
+        <p class="kicker">Responsibility</p>
+        <h3>A dairy farm does not pause for an emergency</h3>
+        <p>When illness or an accident stops a family, the cows still have to be milked that
+           evening. More than five times I have taken over a farm at short notice, and I
+           still do when someone calls. A family hands you their livelihood and trusts you
+           to keep it going. Nothing has taught me more about responsibility and resilience,
+           and it is the part of this industry that made me want to work for the people who
+           own it.</p>
+        <ul class="facts">
+          <li><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1H4a1 1 0 01-1-1z"/><path d="M9 21v-6h6v6"/></svg>
+            <span><b>Five farms and more</b> run at short notice when illness or an emergency
+            stopped a family</span></li>
+          <li><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="10" r="2.8"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15.5 20c0-2.5 1.5-4.5 4-4.5"/></svg>
+            <span><b>Board member</b> of a rural youth association with 80 members</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M12 3l9 5v8l-9 5-9-5V8z"/><path d="M12 12v9M3 8l9 4 9-4"/></svg>
+            <span><b>Occasionally involved in the family farming business</b>, from the daily work to the decisions
+            behind it</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6z"/></svg>
+            <span><b>Military service</b> with the Austrian Armed Forces</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <div class="pcards">
+      <article class="pcard">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M4 12h7"/><path d="M13 17h7M16 14l-3 3 3 3"/><path d="M11 10l3-3-3-3"/></svg>
+          Working with people I cannot instruct</h3>
+        <p>Experts and managers, production and finance, and at Arla colleagues from two
+           companies that are becoming one: I cannot instruct any of them. I can only influence
+           them by listening first, explaining clearly and being reliable.</p>
+      </article>
+
+      <article class="pcard">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-7.5-10A4.5 4.5 0 0112 7.6 4.5 4.5 0 0119.5 11c0 5.4-7.5 10-7.5 10z"/></svg>
+          The relationship, not just the deliverable</h3>
+        <p>I own a costing platform and the client relationships behind it: requirements,
+           training, and the questions that arrive on a Tuesday afternoon. Building the tool is
+           the straightforward part. Building a good relationship with the people who use it
+           takes longer, and matters more.</p>
+      </article>
+
+      <article class="pcard">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="17" cy="11" r="2.6"/><path d="M2.5 20c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5M15 20c0-2.3 1.4-4.2 3.7-4.2"/></svg>
+          The answer usually sits with someone else</h3>
+        <p>I work collaboratively because the person who knows why a figure looks wrong is rarely the
+           one who found it. Tracing the six-figure deviation meant asking production, not
+           re-reading the report.</p>
+      </article>
+
+      <article class="pcard">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-4 9 4-9 4z"/><path d="M7 10.5V16c0 1.4 2.2 2.6 5 2.6s5-1.2 5-2.6v-5.5"/><path d="M21 8v6"/></svg>
+          Explaining it so it holds</h3>
+        <p>120 students mentored and examined in advanced modelling and simulation, and client training
+           alongside it. Teaching a thing is the fastest way to find out whether you have
+           understood it yourself.</p>
+      </article>
+
+      <article class="pcard">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H8l-5 4V5a2 2 0 012-2h14a2 2 0 012 2z"/><path d="M8 9h8M8 13h5"/></svg>
+          Being told where I can improve</h3>
+        <p>I learn fastest when someone tells me honestly where I can improve. I am ambitious
+           and competitive about results, and I know that I still have a lot to learn about
+           leading people. That is why the
+           personal mentor, the sparring with senior leaders and the feedback in this
+           programme matter so much to me.</p>
+      </article>
+
+      <article class="pcard">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.4"/><circle cx="5" cy="6" r="2.1"/><circle cx="19" cy="6" r="2.1"/><circle cx="5" cy="18" r="2.1"/><circle cx="19" cy="18" r="2.1"/><path d="M6.6 7.4l3.8 3.2M17.4 7.4l-3.8 3.2M6.6 16.6l3.8-3.2M17.4 16.6l-3.8-3.2"/></svg>
+          A network already in this industry</h3>
+        <p>Consulting has put me in front of managers and specialists across the dairy
+           industry. I would like to keep building that network inside Arla, across functions
+           and countries.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DREIKLANG ============ -->
+<section id="trinity" class="band">
+  <div class="wrap">
+    <p class="eyebrow">Profile</p>
+    <h2>My Trinity</h2>
+    <p class="lede">I see myself in a trinity of agriculture and food, business and finance,
+       and data and digital.</p>
+
+    <div class="tri">
+      <svg class="tri-fig" viewBox="0 0 460 400" role="img"
+           aria-label="A triangle with the corners Agriculture and Food, Business and Finance, and Data and Digital. Dairy business sits in the middle, where all three meet.">
+        <path class="spoke" d="M230 70 L230 243 M70 330 L230 243 M390 330 L230 243"/>
+        <path class="edge" d="M230 70 L70 330 L390 330 Z"/>
+        <circle class="node" cx="230" cy="70" r="11"/>
+        <circle class="node" cx="70" cy="330" r="11"/>
+        <circle class="node" cx="390" cy="330" r="11"/>
+        <text class="corner" x="230" y="40" text-anchor="middle">Agriculture &amp; Food</text>
+        <text class="corner" x="14" y="374" text-anchor="start">Business &amp; Finance</text>
+        <text class="corner" x="446" y="374" text-anchor="end">Data &amp; Digital</text>
+        <circle class="core" cx="230" cy="243" r="52"/>
+        <text class="core-t" x="230" y="238" text-anchor="middle">Dairy</text>
+        <text class="core-t" x="230" y="261" text-anchor="middle">business</text>
+        <circle class="badge" cx="150" cy="200" r="13"/><text class="badge-t" x="150" y="205" text-anchor="middle">1</text>
+        <circle class="badge" cx="230" cy="330" r="13"/><text class="badge-t" x="230" y="335" text-anchor="middle">2</text>
+        <circle class="badge" cx="310" cy="200" r="13"/><text class="badge-t" x="310" y="205" text-anchor="middle">3</text>
+      </svg>
+
+      <div class="tri-text">
+        <h3>Fields</h3>
+        <ul>
+          <li><span class="dot"></span><span><b>Agriculture &amp; Food</b> &mdash; grew up on a dairy
+              farm, agriculture diploma and B.Eng. Agribusiness, cheese production and an Arla
+              member farm.</span></li>
+          <li><span class="dot"></span><span><b>Business &amp; Finance</b> &mdash; M.Sc. Management
+              and Technology; investment cases, net working capital and variance analysis at
+              Arla.</span></li>
+          <li><span class="dot"></span><span><b>Data &amp; Digital</b> &mdash; built a costing
+              platform with C#, .NET, React and SQL; Power BI, Python and AI tools in daily
+              work.</span></li>
+        </ul>
+        <h3>Intersections</h3>
+        <ul>
+          <li><span class="n">1</span><span><b>Agriculture and business</b> &mdash; costing and
+              controlling for more than five dairy companies.</span></li>
+          <li><span class="n">2</span><span><b>Business and data</b> &mdash; a costing platform that
+              cut calculation time by up to 50 per cent.</span></li>
+          <li><span class="n">3</span><span><b>Data and agriculture</b> &mdash; Life Cycle Assessment
+              methods for CO<sub>2</sub> accounting in dairy.</span></li>
+        </ul>
+        <p class="all"><b>Core:</b> my master's thesis with Arla, an inventory management
+           system for dairy stocks that optimises net working capital.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -659,9 +849,10 @@ footer a{color:#CFE2F2}
     <h2>My milk wheel: in a cooperative the value chain turns full circle</h2>
     <p class="lede">
       Milk leaves the farm, gains value at every stage, and the result comes back to the
-      same farms as a milk price. I have stood on the solid part of the wheel. The dotted
-      part closes the circle: the post-merger integration, net working capital optimisation of
-      dairy stocks, and the F15 Graduate Programme as the place to carry it through.
+      same farms as a milk price. I have worked my way
+      along it, from the farm to trade and finance. Next come the post-merger integration,
+      net working capital optimisation of dairy stocks and the F15 Graduate Programme,
+      which close the circle.
     </p>
 
     <svg class="wheel wheel-mini" viewBox="0 0 320 320" role="img" aria-label="My milk wheel in compact form: five stages worked, three steps ahead, the result returning to the farm">
@@ -806,7 +997,7 @@ footer a{color:#CFE2F2}
 
       <article class="stage-card">
         <div class="stage-art ph-scrim">
-          <img class="ph" src="../assets/img/stage-farm.jpg" alt="A herd of dairy cows on pasture at sunset"
+          <img class="ph" src="assets/img/stage-farm.jpg" alt="A herd of dairy cows on pasture at sunset"
                width="1000" height="560" loading="lazy" decoding="async">
         </div>
         <div class="stage-body">
@@ -821,7 +1012,7 @@ footer a{color:#CFE2F2}
 
       <article class="stage-card">
         <div class="stage-art ph-scrim">
-          <img class="ph" src="../assets/img/stage-collection.jpg" alt="A milk tanker on a Danish road"
+          <img class="ph" src="assets/img/stage-collection.jpg" alt="A milk tanker on a Danish road"
                width="1000" height="560" loading="lazy" decoding="async">
         </div>
         <div class="stage-body">
@@ -835,7 +1026,7 @@ footer a{color:#CFE2F2}
 
       <article class="stage-card">
         <div class="stage-art ph-scrim">
-          <img class="ph" src="../assets/img/stage-processing.jpg" alt="Curd being cut by hand in a copper cheese vat"
+          <img class="ph" src="assets/img/stage-processing.jpg" alt="Curd being cut by hand in a copper cheese vat"
                width="1000" height="560" loading="lazy" decoding="async">
         </div>
         <div class="stage-body">
@@ -850,7 +1041,7 @@ footer a{color:#CFE2F2}
 
       <article class="stage-card">
         <div class="stage-art ph-scrim">
-          <img class="ph" src="../assets/img/stage-products.jpg" alt="A board of cut cheese with grapes"
+          <img class="ph" src="assets/img/stage-products.jpg" alt="A board of cut cheese with grapes"
                width="1000" height="560" loading="lazy" decoding="async">
         </div>
         <div class="stage-body">
@@ -865,7 +1056,7 @@ footer a{color:#CFE2F2}
 
       <article class="stage-card">
         <div class="stage-art ph-scrim">
-          <img class="ph" src="../assets/img/stage-finance.jpg" alt="Two people going through figures and charts at a table"
+          <img class="ph" src="assets/img/stage-finance.jpg" alt="Two people going through figures and charts at a table"
                width="1000" height="560" loading="lazy" decoding="async">
         </div>
         <div class="stage-body">
@@ -880,7 +1071,7 @@ footer a{color:#CFE2F2}
 
       <article class="stage-card next">
         <div class="stage-art ph-scrim">
-          <img class="ph" src="../assets/img/stage-return.jpg" alt="A seedling growing out of a glass full of coins"
+          <img class="ph" src="assets/img/stage-return.jpg" alt="A seedling growing out of a glass full of coins"
                width="1000" height="560" loading="lazy" decoding="async">
         </div>
         <div class="stage-body">
@@ -906,55 +1097,55 @@ footer a{color:#CFE2F2}
       <li class="tl-item"><span class="tl-dot"></span>
         <span class="tl-yr">2016 – 2021</span>
         <div class="tl-card"><h3>Matura, agriculture diploma</h3>
-          <p><img class="flag" src="../assets/flags/at.svg" alt="Austria">HBLA Ursprung, Salzburg · grade 1.5</p></div></li>
+          <p><img class="flag" src="assets/flags/at.svg" alt="Austria">HBLA Ursprung, Salzburg · grade 1.5</p></div></li>
       <li class="tl-item"><span class="tl-dot"></span>
         <span class="tl-yr">2018</span>
         <div class="tl-card"><h3>Dairy and cheese production</h3>
-          <p><img class="flag" src="../assets/flags/ch.svg" alt="Switzerland">Moor-Dürrenwald, St. Stephan</p></div></li>
+          <p><img class="flag" src="assets/flags/ch.svg" alt="Switzerland">Moor-Dürrenwald, St. Stephan</p></div></li>
       <li class="tl-item"><span class="tl-dot"></span>
         <span class="tl-yr">2019</span>
         <div class="tl-card"><h3>First contact with Arla</h3>
-          <p><img class="flag" src="../assets/flags/dk.svg" alt="Denmark">Agrovis ApS, an Arla member farm</p></div></li>
+          <p><img class="flag" src="assets/flags/dk.svg" alt="Denmark">Agrovis ApS, an Arla member farm</p></div></li>
       <li class="tl-item"><span class="tl-dot"></span>
         <span class="tl-yr">2021 / 22</span>
         <div class="tl-card"><h3>Military service</h3>
-          <p><img class="flag" src="../assets/flags/at.svg" alt="Austria">Austrian Armed Forces</p></div></li>
+          <p><img class="flag" src="assets/flags/at.svg" alt="Austria">Austrian Armed Forces</p></div></li>
       <li class="tl-item"><span class="tl-dot"></span>
         <span class="tl-yr">2022</span>
         <div class="tl-card"><h3>Work and travel</h3>
-          <p><img class="flag" src="../assets/flags/es.svg" alt="Spain"><img class="flag" src="../assets/flags/pt.svg" alt="Portugal">Spain and Portugal</p></div></li>
+          <p><img class="flag" src="assets/flags/es.svg" alt="Spain"><img class="flag" src="assets/flags/pt.svg" alt="Portugal">Spain and Portugal</p></div></li>
       <li class="tl-item"><span class="tl-dot"></span>
         <span class="tl-yr">2022 – 2025</span>
         <div class="tl-card"><h3>B.Eng. Agribusiness</h3>
-          <p><img class="flag" src="../assets/flags/de.svg" alt="Germany">Weihenstephan-Triesdorf · grade 1.5</p></div></li>
+          <p><img class="flag" src="assets/flags/de.svg" alt="Germany">Weihenstephan-Triesdorf · grade 1.5</p></div></li>
       <li class="tl-item"><span class="tl-dot"></span>
         <span class="tl-yr">2023 / 24</span>
         <div class="tl-card"><h3>Erasmus year</h3>
-          <p><img class="flag" src="../assets/flags/ie.svg" alt="Ireland">University College Dublin</p></div></li>
+          <p><img class="flag" src="assets/flags/ie.svg" alt="Ireland">University College Dublin</p></div></li>
       <li class="tl-item"><span class="tl-dot"></span>
         <span class="tl-yr">2024 / 25</span>
         <div class="tl-card"><h3>Intern</h3>
-          <p><img class="flag" src="../assets/flags/de.svg" alt="Germany">Dairy and food consultancy, Eching</p></div></li>
+          <p><img class="flag" src="assets/flags/de.svg" alt="Germany">Dairy and food consultancy, Eching</p></div></li>
       <li class="tl-item"><span class="tl-dot"></span>
         <span class="tl-yr">2025</span>
         <div class="tl-card"><h3>Intern, Global Trading and Planning Finance</h3>
-          <p><img class="flag" src="../assets/flags/dk.svg" alt="Denmark">Arla Foods, Aarhus</p></div></li>
+          <p><img class="flag" src="assets/flags/dk.svg" alt="Denmark">Arla Foods, Aarhus</p></div></li>
       <li class="tl-item"><span class="tl-dot"></span>
         <span class="tl-yr">2025 / 26</span>
         <div class="tl-card"><h3>Working Student</h3>
-          <p><img class="flag" src="../assets/flags/de.svg" alt="Germany">Dairy and food consultancy, Eching</p></div></li>
+          <p><img class="flag" src="assets/flags/de.svg" alt="Germany">Dairy and food consultancy, Eching</p></div></li>
       <li class="tl-item"><span class="tl-dot"></span>
         <span class="tl-yr">2025 – 2027</span>
         <div class="tl-card"><h3>M.Sc. Management and Technology</h3>
-          <p><img class="flag" src="../assets/flags/de.svg" alt="Germany">TUM<img class="flag" src="../assets/flags/dk.svg" alt="Denmark">DTU, joint degree · average 1.4</p></div></li>
+          <p><img class="flag" src="assets/flags/de.svg" alt="Germany">TUM<img class="flag" src="assets/flags/dk.svg" alt="Denmark">DTU, joint degree · average 1.4</p></div></li>
       <li class="tl-item"><span class="tl-dot"></span>
         <span class="tl-yr">since 2026</span>
         <div class="tl-card"><h3>Product Owner and consulting</h3>
-          <p><img class="flag" src="../assets/flags/de.svg" alt="Germany">Dairy and food consultancy, Eching</p></div></li>
+          <p><img class="flag" src="assets/flags/de.svg" alt="Germany">Dairy and food consultancy, Eching</p></div></li>
       <li class="tl-item"><span class="tl-dot"></span>
         <span class="tl-yr">since 2026</span>
         <div class="tl-card"><h3>Back at Arla, on the post-merger integration</h3>
-          <p><img class="flag" src="../assets/flags/dk.svg" alt="Denmark">Arla Foods, Aarhus</p></div></li>
+          <p><img class="flag" src="assets/flags/dk.svg" alt="Denmark">Arla Foods, Aarhus</p></div></li>
       <li class="tl-item"><span class="tl-dot"></span>
         <span class="tl-yr">September 2027</span>
         <div class="tl-card"><h3>Available for the F15 Graduate Programme</h3>
@@ -972,21 +1163,19 @@ footer a{color:#CFE2F2}
 
       <article class="card">
         <div class="card-head">
-          <div class="logo-plate"><img src="../assets/logos/arla.svg" alt="Arla Foods" width="150" height="100"></div>
-          <div><h3>Arla Foods, Aarhus <img class="flag" src="../assets/flags/dk.svg" alt="Denmark"></h3>
+          <div class="logo-plate"><img src="assets/logos/arla.svg" alt="Arla Foods" width="150" height="100"></div>
+          <div><h3>Arla Foods, Aarhus <img class="flag" src="assets/flags/dk.svg" alt="Denmark"></h3>
                <p class="meta">Global Trading &amp; Planning Finance</p></div>
         </div>
         <p class="role">Student Assistant · since November 2026</p>
         <ul>
-          <li>Responsibility for parts of the post-merger integration, aligning reporting, processes and
-              communication and building the relationships across both organisations</li>
-          <li>Master's thesis: an inventory management system for dairy product stocks,
-              designed to optimise net working capital</li>
+          <li>Responsibility for projects in the post-merger integration, identifying synergies, aligning reporting, processes and communication and building stakeholder relationships across both Trading and Industry business units</li>
+          <li>Master's thesis project: net working capital optimisation of dairy stocks</li>
         </ul>
         <p class="role">Intern · June to September 2025</p>
         <ul>
           <li>Created a cost and benefit governance framework for future investment decisions
-              across a seven-figure IT portfolio, and analysed the business cases behind it</li>
+              across a seven-figure IT portfolio, and analysed the business cases behind it to make risks and opportunities visible for senior management</li>
           <li>Translated complex data into clear insights that resolved net working capital
               issues with one of the largest customers</li>
           <li>Drove production cost variance analysis that corrected a six-figure reporting
@@ -997,44 +1186,41 @@ footer a{color:#CFE2F2}
       <article class="card">
         <div class="card-head">
           <div class="mono" aria-hidden="true">GKC</div>
-          <div><h3>Dairy and food consultancy, Eching <img class="flag" src="../assets/flags/de.svg" alt="Germany"></h3>
+          <div><h3>Dairy and food consultancy, Eching <img class="flag" src="assets/flags/de.svg" alt="Germany"></h3>
                <p class="meta">Cost accounting and controlling for the dairy and food industry</p></div>
         </div>
         <p class="role">Product Owner &amp; Consulting · since 2026</p>
         <ul>
-          <li>Own a costing and profitability platform, from development to day-to-day support;
-              its figures are what controlling and management steer the business on</li>
+          <li>Own a costing and profitability platform, from development and client acquisition to consulting and day-to-day support</li>
           <li>Replaced scattered analyses with one structured process, cutting calculation time
-              by 20 to 50 per cent through automation and enabling fast margin decisions in
+              by up to 50 per cent through automation and AI integration, and enabling fast margin decisions in
               volatile markets</li>
-          <li>The platform grew out of my bachelor's thesis with the firm: conceptual design
-              of an online costing tool for the dairy industry, now in use at market-leading
-              dairy clients</li>
+          <li>The platform grew out of my bachelor's thesis with the firm: from the conceptual design of an online costing tool for the dairy industry to a fully functioning costing and simulation tool, now in use at market-leading dairy clients</li>
         </ul>
         <p class="role">Working Student &amp; Intern · 2024 to 2026</p>
         <ul>
-          <li>Shape the controlling systems of more than five market-leading dairy companies</li>
-          <li>Researched and tested new technology, above all AI, and built cases that pay off</li>
-          <li>Evaluated Life Cycle Assessment methods for ESG reporting and CO<sub>2</sub> accounting</li>
+          <li>Shaped the controlling systems of more than five market-leading dairy companies through different cost reporting projects</li>
+          <li>Researched and tested new technology, above all AI, and built cases like chatbots and machine learning approaches</li>
+          <li>Evaluated Life Cycle Assessment methods for ESG reporting and CO<sub>2</sub> accounting, which were implemented at clients</li>
         </ul>
       </article>
 
       <article class="card">
         <div class="card-head">
-          <div class="logo-plate"><img src="../assets/logos/tum.svg" alt="Technical University of Munich" width="408" height="212"></div>
-          <div><h3>Technical University of Munich <img class="flag" src="../assets/flags/de.svg" alt="Germany"></h3>
+          <div class="logo-plate"><img src="assets/logos/tum.svg" alt="Technical University of Munich" width="408" height="212"></div>
+          <div><h3>Technical University of Munich <img class="flag" src="assets/flags/de.svg" alt="Germany"></h3>
                <p class="meta">School of Management</p></div>
         </div>
         <p class="role">Student Assistant and Tutor · April to August 2026</p>
-        <ul><li>Mentored 120 students and assessed their examinations in operations management</li></ul>
+        <ul><li>Mentored 120 students and assessed exams in advanced modelling and simulation</li></ul>
       </article>
 
       <article class="card">
         <div class="card-head">
           <div class="mono" aria-hidden="true">FARM</div>
           <div><h3>On the farm and in the dairy</h3>
-               <p class="meta"><img class="flag" src="../assets/flags/dk.svg" alt="Denmark"> Agrovis ApS, an Arla member farm
-                 · <img class="flag" src="../assets/flags/ch.svg" alt="Switzerland"> Moor-Dürrenwald</p></div>
+               <p class="meta"><img class="flag" src="assets/flags/dk.svg" alt="Denmark"> Agrovis ApS, an Arla member farm
+                 · <img class="flag" src="assets/flags/ch.svg" alt="Switzerland"> Moor-Dürrenwald</p></div>
         </div>
         <p class="role">Internships · 2018 and 2019</p>
         <ul>
@@ -1053,15 +1239,14 @@ footer a{color:#CFE2F2}
   <div class="wrap">
     <p class="eyebrow">Evidence</p>
     <h2>What came out of it</h2>
-    <p class="lede">Every one of these started as a problem somebody needed solved. A passion
-       for results is easier to show than to claim.</p>
+    <p class="lede">Every one of these started as a problem somebody needed solved.</p>
     <ul class="stats">
+      <li class="stat"><b>5+</b><span>Farms I have run at short notice when illness or an emergency stopped a family</span></li>
+      <li class="stat"><b>80</b><span>Members in the regional association whose board I served on</span></li>
+      <li class="stat"><b>120</b><span>Students mentored and examined in advanced modelling and simulation</span></li>
       <li class="stat"><b>Seven figures</b><span>IT investment portfolio covered by the cost and benefit governance framework I built</span></li>
       <li class="stat"><b>Six figures</b><span>Reporting deviation traced and corrected through production cost variance analysis</span></li>
-      <li class="stat"><b>20–50%</b><span>Less calculation time after replacing scattered analyses with one documented process</span></li>
-      <li class="stat"><b>120</b><span>Students mentored and examined in operations management</span></li>
-      <li class="stat"><b>80</b><span>Members in the regional association whose board I served on</span></li>
-      <li class="stat"><b>5+</b><span>Farms I have run at short notice when illness or an emergency stopped a family</span></li>
+      <li class="stat"><b>Up to 50%</b><span>Less calculation time after replacing scattered analyses with one documented process</span></li>
     </ul>
   </div>
 </section>
@@ -1070,43 +1255,17 @@ footer a{color:#CFE2F2}
 <section id="skills" class="band">
   <div class="wrap">
     <div class="photo-band">
-      <img src="../assets/img/band-toolkit.jpg" alt="" width="1800" height="480" loading="lazy" decoding="async">
+      <img src="assets/img/band-toolkit.jpg" alt="" width="1800" height="480" loading="lazy" decoding="async">
       <div class="cap">
         <p class="eyebrow">Toolkit</p>
         <h2>How I work</h2>
         <p class="lede">What I do when the screen is off, and the tools I reach for when it is on.</p>
       </div>
     </div>
-    <article class="feature lead">
-      <div class="feature-art ph-scrim">
-        <img class="ph" src="../assets/img/resp.jpg" alt="Dairy cows close up in evening light"
-             width="760" height="760" loading="lazy" decoding="async">
-      </div>
-      <div class="feature-body">
-        <p class="kicker">Responsibility</p>
-        <h3>A dairy farm does not pause for an emergency</h3>
-        <p>When illness or an accident stops a family, the cows still have to be milked that
-           evening. Nobody asks: I have taken a farm over at short notice more than five times, and I still
-           do. It taught me resilience, and it is the part of this industry that made me want to
-           work for the people who own it.</p>
-        <ul class="facts">
-          <li><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1H4a1 1 0 01-1-1z"/><path d="M9 21v-6h6v6"/></svg>
-            <span><b>Five farms and more</b> run at short notice when illness or an emergency
-            stopped a family</span></li>
-          <li><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="10" r="2.8"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15.5 20c0-2.5 1.5-4.5 4-4.5"/></svg>
-            <span><b>Board member</b> of a rural youth association with 80 members</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M12 3l9 5v8l-9 5-9-5V8z"/><path d="M12 12v9M3 8l9 4 9-4"/></svg>
-            <span><b>Involved in the family business</b>, from the daily work to the decisions
-            behind it</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6z"/></svg>
-            <span><b>Military service</b> with the Austrian Armed Forces</span></li>
-        </ul>
-      </div>
-    </article>
 
     <article class="feature flip">
       <div class="feature-art ph-scrim">
-        <img class="ph" src="../assets/img/beyond.jpg" alt="Cheese and grapes on a wooden board"
+        <img class="ph" src="assets/img/beyond.jpg" alt="Cheese and grapes on a wooden board"
              width="900" height="500" loading="lazy" decoding="async">
       </div>
       <div class="feature-body">
@@ -1141,91 +1300,27 @@ footer a{color:#CFE2F2}
   </div>
 </section>
 
-<!-- ============ WORKING WITH PEOPLE ============ -->
-<section id="people">
-  <div class="wrap">
-    <p class="eyebrow">People</p>
-    <h2>How I work with people</h2>
-    <p class="lede">An analysis only becomes a decision once the person acting on it
-       understands it. This is the half of the job that does not show up in a tool list.</p>
-
-    <div class="pcards">
-      <article class="pcard">
-        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M4 12h7"/><path d="M13 17h7M16 14l-3 3 3 3"/><path d="M11 10l3-3-3-3"/></svg>
-          Influencing without authority</h3>
-        <p>Nothing I have delivered was mine to order. It had to be argued for: between
-           experts and management, between a production floor and a spreadsheet, and at Arla
-           between two organisations learning each other's habits. Knowing which stakeholder
-           needs which version of the same case is most of the work.</p>
-      </article>
-
-      <article class="pcard">
-        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-7.5-10A4.5 4.5 0 0112 7.6 4.5 4.5 0 0119.5 11c0 5.4-7.5 10-7.5 10z"/></svg>
-          The relationship, not just the deliverable</h3>
-        <p>I own a costing platform and the client relationships behind it: requirements,
-           training, and the questions that arrive on a Tuesday afternoon. Building positive
-           relationships that survive a bad quarter is the part that takes longer; building the
-           tool is the straightforward half.</p>
-      </article>
-
-      <article class="pcard">
-        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="17" cy="11" r="2.6"/><path d="M2.5 20c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5M15 20c0-2.3 1.4-4.2 3.7-4.2"/></svg>
-          The answer usually sits with someone else</h3>
-        <p>I work collaboratively because the person who knows why a figure looks wrong is rarely the
-           one who found it. Tracing the six-figure deviation meant asking production, not
-           re-reading the report.</p>
-      </article>
-
-      <article class="pcard">
-        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-4 9 4-9 4z"/><path d="M7 10.5V16c0 1.4 2.2 2.6 5 2.6s5-1.2 5-2.6v-5.5"/><path d="M21 8v6"/></svg>
-          Explaining it so it holds</h3>
-        <p>120 students mentored and examined in operations management, and client training
-           alongside it. Teaching a thing is the fastest way to find out whether you have
-           understood it yourself, and the fastest way to be caught out if you have not.</p>
-      </article>
-
-      <article class="pcard">
-        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H8l-5 4V5a2 2 0 012-2h14a2 2 0 012 2z"/><path d="M8 9h8M8 13h5"/></svg>
-          Being told where I can improve</h3>
-        <p>Growth stops the moment nobody tells you where you can improve, and I know where I
-           am still short. Being open to feedback and open to change is easy to write down and
-           uncomfortable in practice, which is why one-to-one mentoring and sparring with senior
-           leaders, development camps in other markets and a graduate community across the Arla
-           Futures programmes are a large part of why I want these two years.</p>
-      </article>
-
-      <article class="pcard">
-        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.4"/><circle cx="5" cy="6" r="2.1"/><circle cx="19" cy="6" r="2.1"/><circle cx="5" cy="18" r="2.1"/><circle cx="19" cy="18" r="2.1"/><path d="M6.6 7.4l3.8 3.2M17.4 7.4l-3.8 3.2M6.6 16.6l3.8-3.2M17.4 16.6l-3.8-3.2"/></svg>
-          A network already in this industry</h3>
-        <p>Consulting has put me in front of management and specialists across the dairy
-           industry — the people who actually run these businesses. I would like to keep
-           building that network inside Arla.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
 <!-- ============ EDUCATION ============ -->
-<section id="education" class="band">
+<section id="education">
   <div class="wrap">
     <p class="eyebrow">Education</p>
     <h2>What I studied</h2>
-    <p class="lede">Agriculture first, then agribusiness, then management and technology: a
-       business-focused career chosen early and not revised since.</p>
+    <p class="lede">I studied towards a business-focused career from the start: agriculture
+       first, then agribusiness, then management and technology.</p>
     <div class="cards">
 
       <article class="card">
         <div class="card-head">
-          <div class="logo-plate duo"><img src="../assets/logos/tum.svg" alt="TU Munich" width="408" height="212"><img src="../assets/logos/dtu.svg" alt="Technical University of Denmark" width="49" height="71"></div>
+          <div class="logo-plate duo"><img src="assets/logos/tum.svg" alt="TU Munich" width="408" height="212"><img src="assets/logos/dtu.svg" alt="Technical University of Denmark" width="49" height="71"></div>
           <div><h3>M.Sc. Management and Technology — joint degree</h3>
                <p class="meta">TU Munich, then Technical University of Denmark · graduating July 2027</p></div>
         </div>
         <ul>
           <li><b>Current average 1.4</b> (German scale)</li>
-          <li>Thesis with Arla: net working capital optimisation of dairy stocks</li>
-          <li>Strategy, technology and innovation management: where to invest and what to build</li>
-          <li>Optimisation of operations and supply chains to save costs and enhance sustainability</li>
-          <li>Information systems: managing data, building apps and how AI enables decisions</li>
+          <li>Thesis with Arla: a stochastic, dynamic, risk-averse model for net working capital optimisation of dairy stocks</li>
+          <li>Strategy, technology and innovation management: where to invest and how to capture value in a fast-moving business world</li>
+          <li>Optimisation of operations and supply chains to save costs and enhance sustainability with mathematical modelling</li>
+          <li>Information systems: managing data, building apps and how AI enables decisions, <a href="https://github.com/RaphiGai/Digital-Product-Passport" rel="noopener">SAP university projects</a></li>
         </ul>
         <ul class="subjects">
           <li><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h3M8 15h3M8 19h3M15 11v8"/></svg>Investment appraisal</li>
@@ -1237,16 +1332,16 @@ footer a{color:#CFE2F2}
 
       <article class="card">
         <div class="card-head">
-          <div class="logo-plate duo"><img src="../assets/logos/hswt.svg" alt="Weihenstephan-Triesdorf" width="68" height="68"><img src="../assets/logos/ucd.svg" alt="University College Dublin" width="90" height="131"></div>
+          <div class="logo-plate duo"><img src="assets/logos/hswt.svg" alt="Weihenstephan-Triesdorf" width="68" height="68"><img src="assets/logos/ucd.svg" alt="University College Dublin" width="90" height="131"></div>
           <div><h3>B.Eng. Agribusiness</h3>
                <p class="meta">Weihenstephan-Triesdorf · 2022 to 2025 · Erasmus at University College Dublin</p></div>
         </div>
         <ul>
           <li><b>Final grade 1.5</b></li>
           <li>Thesis: conceptual design of a costing tool, now in use at market-leading dairy clients</li>
-          <li>Running an agribusiness and a dairy cooperative, and steering its value chain</li>
-          <li>Consumer behaviour and regulation: what decides volume and price in food retail</li>
-          <li>Agribusiness transformation: how sustainability targets affect the value chains</li>
+          <li>Running an agribusiness cooperative, and steering its value chain: from interpreting data in context to an informed decision</li>
+          <li>Consumer behaviour and regulation: what decides volume and price in food retail and how to market consumer products</li>
+          <li>Agribusiness transformation: how sustainability targets and policy affect the value chains</li>
         </ul>
         <ul class="subjects">
           <li><svg viewBox="0 0 24 24"><path d="M12 2v20M7 6h8a3 3 0 010 6H9a3 3 0 000 6h8"/></svg>Accounting &amp; finance</li>
@@ -1258,7 +1353,7 @@ footer a{color:#CFE2F2}
 
       <article class="card">
         <div class="card-head">
-          <div class="logo-plate"><img src="../assets/logos/hbla.svg" alt="HBLA Ursprung" width="405" height="111"></div>
+          <div class="logo-plate"><img src="assets/logos/hbla.svg" alt="HBLA Ursprung" width="405" height="111"></div>
           <div><h3>Matura and agriculture diploma</h3>
                <p class="meta">HBLA Ursprung, Salzburg · 2016 to 2021</p></div>
         </div>
@@ -1279,15 +1374,15 @@ footer a{color:#CFE2F2}
 </section>
 
 <!-- ============ MAP ============ -->
-<section id="map-section">
+<section id="map-section" class="band">
   <div class="wrap">
     <div class="photo-band">
-      <img src="../assets/img/band-globe.jpg" alt="" width="1800" height="480" loading="lazy" decoding="async">
+      <img src="assets/img/band-globe.jpg" alt="" width="1800" height="480" loading="lazy" decoding="async">
       <div class="cap">
         <p class="eyebrow">Where</p>
         <h2>Seven countries, one industry</h2>
-        <p class="lede">Seven countries, four languages, and a global mindset that was earned
-           rather than declared: arrive, learn the local way, judge it afterwards. Select a country
+        <p class="lede">Seven countries and four languages have given me a global mindset: arrive,
+           learn the local way, judge it afterwards. Select a country
            to see what I did there.</p>
       </div>
     </div>
@@ -1295,13 +1390,13 @@ footer a{color:#CFE2F2}
       <div id="map" role="img" aria-label="Map of Europe with the countries where Raphael has studied, worked or farmed"></div>
       <div>
         <ul class="cty" id="ctyList">
-          <li><button type="button" data-c="DK"><img class="flag" src="../assets/flags/dk.svg" alt=""><span class="nm">Denmark</span><span class="dt">2019, 2025, since 2026</span></button></li>
-          <li><button type="button" data-c="DE"><img class="flag" src="../assets/flags/de.svg" alt=""><span class="nm">Germany</span><span class="dt">since 2022</span></button></li>
-          <li><button type="button" data-c="IE"><img class="flag" src="../assets/flags/ie.svg" alt=""><span class="nm">Ireland</span><span class="dt">2023 / 24</span></button></li>
-          <li><button type="button" data-c="CH"><img class="flag" src="../assets/flags/ch.svg" alt=""><span class="nm">Switzerland</span><span class="dt">2018</span></button></li>
-          <li><button type="button" data-c="AT"><img class="flag" src="../assets/flags/at.svg" alt=""><span class="nm">Austria</span><span class="dt">home</span></button></li>
-          <li><button type="button" data-c="ES"><img class="flag" src="../assets/flags/es.svg" alt=""><span class="nm">Spain</span><span class="dt">2022</span></button></li>
-          <li><button type="button" data-c="PT"><img class="flag" src="../assets/flags/pt.svg" alt=""><span class="nm">Portugal</span><span class="dt">2022</span></button></li>
+          <li><button type="button" data-c="DK"><img class="flag" src="assets/flags/dk.svg" alt=""><span class="nm">Denmark</span><span class="dt">2019, 2025, since 2026</span></button></li>
+          <li><button type="button" data-c="DE"><img class="flag" src="assets/flags/de.svg" alt=""><span class="nm">Germany</span><span class="dt">since 2022</span></button></li>
+          <li><button type="button" data-c="IE"><img class="flag" src="assets/flags/ie.svg" alt=""><span class="nm">Ireland</span><span class="dt">2023 / 24</span></button></li>
+          <li><button type="button" data-c="CH"><img class="flag" src="assets/flags/ch.svg" alt=""><span class="nm">Switzerland</span><span class="dt">2018</span></button></li>
+          <li><button type="button" data-c="AT"><img class="flag" src="assets/flags/at.svg" alt=""><span class="nm">Austria</span><span class="dt">home</span></button></li>
+          <li><button type="button" data-c="ES"><img class="flag" src="assets/flags/es.svg" alt=""><span class="nm">Spain</span><span class="dt">2022</span></button></li>
+          <li><button type="button" data-c="PT"><img class="flag" src="assets/flags/pt.svg" alt=""><span class="nm">Portugal</span><span class="dt">2022</span></button></li>
         </ul>
         <div id="spotlight" aria-live="polite"></div>
       </div>
@@ -1325,7 +1420,7 @@ footer a{color:#CFE2F2}
     <ul class="contact-links">
       <li><a href="https://www.linkedin.com/in/raphael-gaisberger-079806241" rel="noopener">LinkedIn — Raphael Gaisberger</a></li>
     </ul>
-    <img class="sig" src="../assets/img/signature-light.png" alt="Signature of Raphael Gaisberger"
+    <img class="sig" src="assets/img/signature-light.png" alt="Signature of Raphael Gaisberger"
          width="1014" height="358" loading="lazy" decoding="async">
     <p class="fine">
       Raphael Gaisberger · available from September 2027 · open to relocate for any of the
@@ -1345,8 +1440,8 @@ footer a{color:#CFE2F2}
   </div>
 </footer>
 
-<script src="../assets/vendor/jsvectormap.min.js"></script>
-<script src="../assets/vendor/world-merc.js"></script>
+<script src="assets/vendor/jsvectormap.min.js"></script>
+<script src="assets/vendor/world-merc.js"></script>
 <script>
 /* Kopfleiste erst nach dem ersten Bildschirm einfahren lassen. */
 (function () {
@@ -1363,7 +1458,7 @@ footer a{color:#CFE2F2}
 
 (function () {
   var STORY = {
-    DK:{n:"Denmark",t:"Arla Foods in Aarhus, twice: an internship in Global Trading and Planning Finance in 2025, and since 2026 the post-merger integration. Before that, a season on an Arla member farm. I live here, in Lyngby, and study at DTU."},
+    DK:{n:"Denmark",t:"Arla Foods in Aarhus, twice: an internship in Global Trading and Planning Finance in 2025, and since 2026 the post-merger integration. Before that, a season on an Arla member farm. I live in Aarhus from January 2027 and study at DTU."},
     DE:{n:"Germany",t:"B.Eng. Agribusiness at Weihenstephan-Triesdorf, the first year of my master's at TU Munich, and since 2024 the costing and profitability platform at a dairy and food consultancy near Munich."},
     IE:{n:"Ireland",t:"An Erasmus year at University College Dublin, in a country where dairy is run on grass and the cooperative model is as present as at home."},
     CH:{n:"Switzerland",t:"Artisan alpine cheese from raw milk at Moor-Dürrenwald, from curd handling through to ripening, and the full daily cycle of on-farm processing."},
